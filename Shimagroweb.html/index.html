@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+  <title>Шим Агро | Сүүн Бүтээгдэхүүн</title>
+  <link rel="stylesheet" href="shim_style.css" /> 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="cursor" id="cursor">🤍</div>
+  <div class="cursor-trail" id="cursor-trail"></div>
+
+  <header class="header" id="header">
+   
+    <div class="logo">
+     <img src="logo.jpg" alt="logo" class="product-img" />
+    
+      <span class="logo-text">Шим <em>Агро</em></span>
+    </div>
+
+ 
+    <button class="nav-toggle" id="navToggle" aria-label="Цэс нээх">
+      <span></span><span></span><span></span> 
+    </button>
+
+    <!-- Үндсэн навигаци цэс -->
+    <nav class="nav" id="nav">
+     
+      <a href="#suu" class="nav-link" data-section="suu">🥛 Сүү</a>
+      <a href="#tarag" class="nav-link" data-section="tarag">🫙 Тараг</a>
+      <a href="#aaruul" class="nav-link" data-section="aaruul">🧀 Ааруул</a>
+      <a href="#zoohii" class="nav-link" data-section="zoohii">🍦 Зөөхий</a>
+    </nav>
+  </header>
+
+
+  <!-- Хамгийн эхний дэлгэц — брендийн танилцуулга -->
+  <section class="hero" id="hero">
+
+   
+    <div class="hero-bg-shapes" aria-hidden="true">
+      <!-- Том арын дусал -->
+      <svg class="bg-drop bg-drop-1" viewBox="0 0 200 240" fill="none">
+        <path d="M100 10 C100 10, 20 90, 20 150 C20 200 55 230 100 230 C145 230 180 200 180 150 C180 90 100 10 100 10Z" fill="#FFF3DC" opacity="0.6"/>
+      </svg>
+      <!-- Жижиг хажуугийн дусал -->
+      <svg class="bg-drop bg-drop-2" viewBox="0 0 120 145" fill="none">
+        <path d="M60 8 C60 8, 12 55, 12 90 C12 118 33 138 60 138 C87 138 108 118 108 90 C108 55 60 8 60 8Z" fill="#E8C97A" opacity="0.2"/>
+      </svg>
+    </div>
+
+   
+    <div class="hero-content">
+      <!-- Дээрх шошго — шинэлэг "badge" элемент -->
+      <span class="hero-badge">✦ Монголын уламжлалт амт ✦</span>
+     
+      <h1 class="hero-title">Байгалийн цэвэр<br/>
+        <span class="hero-accent">сүүн бүтээгдэхүүн</span>
+      </h1>
+      
+      <p class="hero-sub">Малчны гараар бэлдсэн, хотын зүрхэнд хүргэнэ.</p>
+    
+      <a href="#suu" class="btn-main">Бүтээгдэхүүн үзэх</a>
+    </div>
+    <img src="bagts.jpg" alt="Сүү" class="product-img" />>
+    <div class="hero-image-block">
+
+      <div class="hero-img-wrap">
+  
+        <div class="float-badge">🌿 100% байгалийн</div>
+      </div>
+    </div>
+
+   
+    <div class="scroll-hint" aria-label="Доош гүйлгэнэ үү">
+      <span>↓</span>
+    </div>
+  </section>
+
+
+  <!-- --- СҮҮ --- -->
+  <section class="product-section" id="suu">
+    <div class="section-inner">
+      
+      <div class="section-head">
+        <span class="section-icon">🥛</span>
+        <h2 class="section-title">Сүү</h2>
+        <p class="section-desc">Шинэ саалийн, уламжлалт аргаар боловсруулсан цэвэр сүү.</p>
+      </div>
+      <div class="product-grid product-grid-single">
+      
+        <div class="product-card">
+          <div class="product-img-wrap">
+           <img src="svv.jpg" alt="Сүү" class="product-img" />
+          </div>
+          <div class="product-info">
+            <h3>Шим Агро сүү</h3>
+            <span class="price">₮6000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- ТАРАГ --- -->
+  <section class="product-section alt-bg" id="tarag">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="section-icon">🫙</span>
+        <h2 class="section-title">Тараг</h2>
+        <p class="section-desc">Гэрийн нянгаар исгэсэн, зузаан, амтат тараг.</p>
+      </div>
+      <div class="product-grid product-grid-single">
+  
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="tarag.jpg" alt="Тараг" class="product-img" />
+          </div>
+          <div class="product-info">
+            <h3>Шим Агро тараг</h3>
+            <span class="price">₮6,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- ААРУУЛ --- -->
+  <section class="product-section" id="aaruul">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="section-icon">🧀</span>
+        <h2 class="section-title">Ааруул</h2>
+        <p class="section-desc">Монголын уламжлалт хатаасан тарагны бүтээгдэхүүн.</p>
+      </div>
+      <div class="product-grid product-grid-single">
+        
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="aaruul4.jpg" alt="Ааруул" class="product-img" />
+          
+          </div>
+          <div class="product-info">
+            <h3>Шим Агро ааруул</h3>
+            <span class="price">₮14,500</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- ЭЭЗГИЙ --- -->
+  <section class="product-section alt-bg" id="zoohii">
+    <div class="section-inner">
+      <div class="section-head">
+        <span class="section-icon">🍦</span>
+        <h2 class="section-title">Зөөхий</h2>
+        <p class="section-desc">Уламжлалт аргаар бэлдсэн зөөлөн, цагаан зөөхий.</p>
+      </div>
+      <div class="product-grid product-grid-single">
+    
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="zoohii.jpg" alt="Зөөхий" class="product-img" />
+          </div>
+          <div class="product-info">
+            <h3>Шим Агро зөөхий</h3>
+            <span class="price">₮5,500</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="footer">5
+   
+    <div class="footer-inner">
+  
+      <div class="footer-logo">
+        <span>🥛 Шим Агро</span>
+      </div>
+    
+      <div class="footer-contact">
+        <p>📍 Улаанбаатар хот, Хан-Уул дүүрэг</p>
+        <p>📞 9911-9911 &nbsp;|&nbsp; ✉️ fresh@shimagro.mn</p>
+      </div>
+      <!-- Copyright -->
+      <p class="footer-copy">© 2025 Шим Агро. Бүх эрх хуулиар хамгаалагдсан.</p>
+    </div>
+  </footer>
+
+  <script src="shim_script.js"></script> 
+</body>
+</html>

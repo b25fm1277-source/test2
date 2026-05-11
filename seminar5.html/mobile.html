@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile View Layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: sans-serif;
+            background-color: #333; 
+            display: flex;
+            justify-content: center;
+        }
+        .mobile-container {
+            width: 100%;
+            max-width: 500px; 
+            height: 100vh;
+            background-color: white;
+            border: 4px solid black;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .nav-section {
+            background-color: #7EC8E3;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 10px;
+            border-bottom: 3px solid black;
+        }
+
+        .nav-item {
+            background-color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 13px;
+            border: 1px solid #555;
+            cursor: pointer;
+        }
+        .profile-section {
+            padding: 30px;
+            text-align: center;
+            border-bottom: 3px solid black;
+        }
+        .profile-image-placeholder {
+           
+            .profile-img {
+    width: 250px; 
+    height: 300px; 
+    object-fit: cover; 
+    border: 3px solid #000;
+    margin-bottom: 20px;
+        }
+        }
+        .info-label {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .lines-container {
+            width: 100%;
+            padding: 0 20px;
+        }
+        .line {
+            width: 100%;
+            height: 1px;
+            background-color: black;
+            margin-bottom: 10px;
+        }
+        .content-section {
+            flex: 1; 
+            background-color: #F0F0F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 50px 0;
+        }
+        .footer-section {
+            background-color: #FCA591;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid black;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+       <div class="nav-section">
+    <a href="gazriinzurag.html" target="tsonh" class="nav-item">Gazriin zurag</a>
+    <a href="husnegts1.html" target="tsonh" class="nav-item">Husnegt</a>
+    <a href="zurags2.html" target="tsonh" class="nav-item">Zurag</a>
+</div>
+    
+        <div class="profile-section">
+            <div class="profile-image-placeholder">
+                
+                    <img src="https://i.pinimg.com/1200x/b6/c3/1e/b6c31e420e02c7778781f2cf309b3a9a.jpg" alt="Профайл зураг" class="profile-img">
+            </div>
+            <p class="info-label">Хувийн мэдээлэл</p>
+            <div class="info-lines">
+                    <p>Ner: E.Mandukhai</p>
+            <p>Nas: 18</p>
+            <p>Tursun ognoo: 2008.01.11</p>
+            <div class="lines-container">
+                
+            </div>
+        </div>
+        <div class="content-section">
+    <iframe name="tsonh" style="width:180%; height:180%; border:none;"></iframe>
+    
+</div>
+        </div>
+        <div class="footer-section">
+            Гэрийн хаяг
+             <p>BZD 26-r horoo</p>
+        </div>
+    </div>
+</body>
+</html>

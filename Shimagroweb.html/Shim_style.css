@@ -1,0 +1,615 @@
+/* =============================================
+   ШИМ АГРО — shim_style.css
+   Сүүн бүтээгдэхүүний вэбсайтын бүх загвар
+   ============================================= */
+
+/* --- CSS хувьсагчид: бүх өнгө, хэмжээ нэг дороос --- */
+:root {
+  --cream:        #FFF8F0;    /* гол арын зөөлөн цагаан-шар */
+  --gold:         #E8C97A;    /* алтан шар — брендийн акцент */
+  --gold-dark:    #C8963E;    /* бараан алт — hover, shadow */
+  --brown:        #2B1A0E;    /* хүрэн — текст, footer */
+  --brown-mid:    #5C3D1E;    /* дунд хүрэн — дэд текст */
+  --white:        #FFFFFF;
+  --alt-bg:       #FFF3DC;    /* ялгаатай хэсгийн арын өнгө */
+  --card-shadow:  0 6px 32px rgba(200,150,62,0.13); /* картны сүүдэр */
+  --radius:       22px;       /* үндсэн border-radius */
+  --font-display: 'Playfair Display', serif;   /* гарчгийн фонт */
+  --font-body:    'Nunito', sans-serif;         /* биеийн текстийн фонт */
+  --transition:   0.32s cubic-bezier(0.4,0,0.2,1); /* жигд animation */
+}
+
+/* --- Reset ба үндсэн тохиргоо --- */
+*, *::before, *::after {
+  box-sizing: border-box; /* padding, border нь өргөнд орно */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* anchor-д дарахад жигд гүйнэ */
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--brown);
+  cursor: none; /* default cursor нуусан — custom cursor харагдана */
+  overflow-x: hidden; /* хажуу тийш overflow байхгүй */
+}
+
+/* =============================================
+   CUSTOM CURSOR — 🥛 emoji pointer
+   ============================================= */
+/* Хулгана дагаад явдаг emoji cursor */
+.cursor {
+  position: fixed;         /* дэлгэцэн дээр тогтмол байрлана */
+  pointer-events: none;    /* cursor-ийг товшиход саад болохгүй */
+  font-size: 1.7rem;       /* emoji-ийн хэмжээ */
+  transform: translate(-50%, -50%) rotate(-15deg); /* гол цэгт нь байрлуулна */
+  transition: transform 0.08s ease; /* шилжилт хурдан мэдрэмжтэй */
+  z-index: 9999;           /* бүгдийн дээр харагдана */
+  user-select: none;
+  mix-blend-mode: multiply; /* арын өнгөтэй хольж харагдана */
+}
+
+/* Cursor-ын хойно гүйдэг тунгалаг тойрог */
+.cursor-trail {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,201,122,0.25) 0%, transparent 70%); /* алтан гэрлийн тойрог */
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, opacity 0.3s; /* cursor-аас арай удаан дагана */
+  z-index: 9998;
+  mix-blend-mode: multiply;
+}
+
+/* =============================================
+   HEADER / NAVIGATION
+   ============================================= */
+.header {
+  position: fixed;           /* гүйлгэхэд дээрээ үлдэнэ */
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 4vw;
+  background: rgba(255,248,240,0.88); /* хагас тунгалаг цагаан */
+  backdrop-filter: blur(18px) saturate(1.4); /* glassmorphism эффект */
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1.5px solid rgba(232,201,122,0.18);
+  transition: box-shadow var(--transition), background var(--transition);
+}
+
+/* Гүйлгэхэд header-т сүүдэр нэмэгдэнэ */
+.header.scrolled {
+  box-shadow: 0 4px 30px rgba(200,150,62,0.12);
+}
+
+/* --- Лого --- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.logo-svg {
+  width: 44px;
+  height: 52px;
+  filter: drop-shadow(0 2px 6px rgba(232,201,122,0.4)); /* алтан сүүдэр */
+  transition: transform var(--transition);
+}
+.logo:hover .logo-svg {
+  transform: scale(1.08) rotate(4deg); /* hover дээр бага эргэнэ */
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brown);
+  letter-spacing: -0.01em;
+}
+.logo-text em {
+  color: var(--gold-dark);
+  font-style: normal;
+}
+
+/* --- Навигаци --- */
+.nav {
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--brown-mid);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px; /* дугуй pill хэлбэр */
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+  position: relative;
+}
+.nav-link:hover,
+.nav-link.active {
+  background: var(--gold);       /* hover дээр алтан фон */
+  color: var(--brown);
+  transform: translateY(-2px);   /* дээш бага хөдлөнө */
+}
+
+/* Hamburger товч (mobile) */
+.nav-toggle {
+  display: none;            /* desktop-д нуусан */
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: none;
+  padding: 6px;
+  z-index: 200;
+}
+.nav-toggle span {
+  width: 24px; height: 2.5px;
+  background: var(--brown);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+  display: block;
+}
+/* Нээлттэй үед X болно */
+.nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+/* =============================================
+   HERO ХЭСЭГ
+   ============================================= */
+.hero {
+  min-height: 100svh;           /* дэлгэцийн бүтэн өндөр */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 110px 6vw 60px;      /* header-ийн өндрийг тооцсон */
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+/* Арын чимэглэлийн дусал хэлбэрүүд */
+.hero-bg-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-drop { position: absolute; }
+.bg-drop-1 {
+  width: clamp(300px, 55vw, 700px); /* responsive хэмжээ */
+  top: -5%;
+  right: -8%;
+  animation: floatDrop 7s ease-in-out infinite; /* дусал хөвнө */
+}
+.bg-drop-2 {
+  width: clamp(150px, 25vw, 320px);
+  bottom: 5%;
+  left: 2%;
+  animation: floatDrop 9s ease-in-out infinite reverse;
+}
+
+/* Хөвөх animation */
+@keyframes floatDrop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-18px) rotate(3deg); }
+}
+
+/* Hero гол агуулга */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  animation: fadeUp 0.9s ease both; /* дороос гарч ирнэ */
+}
+
+/* Дороос fade-in animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Дээрх шошго badge */
+.hero-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--brown);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.38rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 2px 12px rgba(232,201,122,0.4);
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem); /* responsive фонт хэмжээ */
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--brown);
+  margin-bottom: 1rem;
+  animation: fadeUp 0.9s 0.2s ease both;
+}
+
+.hero-accent {
+  color: var(--gold-dark);        /* акцент өнгө */
+  display: inline-block;
+  position: relative;
+}
+/* Доогуур зурсан шугам */
+.hero-accent::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px; right: 0;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 2px;
+  transform: scaleX(0.85); /* бага богиносгосон */
+}
+
+.hero-sub {
+  font-size: 1.08rem;
+  color: var(--brown-mid);
+  margin-bottom: 2rem;
+  line-height: 1.65;
+  animation: fadeUp 0.9s 0.3s ease both;
+}
+
+/* CTA товч */
+.btn-main {
+  display: inline-block;
+  background: var(--brown);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 20px rgba(43,26,14,0.18);
+  animation: fadeUp 0.9s 0.4s ease both;
+}
+.btn-main:hover {
+  background: var(--gold-dark);
+  transform: translateY(-3px) scale(1.03); /* дээш хөдлөх */
+  box-shadow: 0 8px 32px rgba(200,150,62,0.28);
+}
+
+/* Hero зурагны блок */
+.hero-image-block {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: fadeUp 0.9s 0.25s ease both;
+}
+
+.hero-img-wrap {
+  position: relative;
+  width: clamp(240px, 32vw, 380px);
+}
+
+.hero-thumb-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 40px rgba(200,150,62,0.22));
+  animation: floatDrop 5.5s ease-in-out infinite; /* лонх хөвнө */
+}
+
+/* Хэрвээ бодит зурагтай бол: */
+.hero-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  object-fit: cover;
+  display: block;
+}
+
+/* Нисэж байгаа шошго */
+.float-badge {
+  position: absolute;
+  bottom: 12px;
+  right: -18px;                   /* зургаас цааш гарч байна */
+  background: var(--white);
+  color: var(--brown);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(43,26,14,0.13);
+  white-space: nowrap;
+  animation: floatDrop 4s ease-in-out infinite 1s;
+}
+
+/* Scroll дохиолол */
+.scroll-hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.4rem;
+  color: var(--gold-dark);
+  animation: bounce 1.8s ease infinite; /* үсрэх animation */
+  z-index: 2;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(10px); }
+}
+
+/* =============================================
+   БҮТЭЭГДЭХҮҮНИЙ ХЭСГҮҮД
+   ============================================= */
+.product-section {
+  padding: 80px 6vw;
+  background: var(--cream);
+  position: relative;
+}
+
+/* Ялгаатай хэсгийн арын өнгө */
+.product-section.alt-bg {
+  background: var(--alt-bg);
+}
+
+/* Хэсгийн гарчгийн блок */
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 2.8rem;
+}
+
+.section-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  animation: floatDrop 3s ease-in-out infinite;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--brown);
+  margin-bottom: 0.5rem;
+}
+
+.section-desc {
+  color: var(--brown-mid);
+  font-size: 1rem;
+  max-width: 420px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Бүтээгдэхүүний grid — ерөнхий */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* responsive grid */
+  gap: 1.6rem;
+}
+
+/* Дан нэг карттай grid — карт нь дундаа том харагдана */
+.product-grid-single {
+  grid-template-columns: minmax(260px, 420px); /* нэг баганатай, тогтмол өргөн */
+  justify-content: center; /* дундаа байрлуулна */
+}
+.product-grid-single .product-emoji {
+  font-size: 5rem; /* дан карт дотрох emoji том */
+}
+.product-grid-single .product-img-wrap {
+  aspect-ratio: 3/2; /* зурагны хэсэг арай өндөр */
+}
+
+/* Бүтээгдэхүүний карт */
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: none;
+}
+.product-card:hover {
+  transform: translateY(-8px) scale(1.025); /* дээш хөдлөх */
+  box-shadow: 0 18px 48px rgba(200,150,62,0.22);
+}
+
+/* Зурагны хэсэг */
+.product-img-wrap {
+  width: 100%;
+  aspect-ratio: 4/3;   /* зурагны харьцаа тогтмол */
+  overflow: hidden;
+  position: relative;
+}
+
+/* Placeholder thumbnail — зурагны оронд */
+.product-thumb {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 🖼️ ЗУРГААР СОЛИХДОО: энэ div-г устгаж img tag оруулна */
+}
+.product-emoji {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 4px 10px rgba(43,26,14,0.1));
+  transition: transform var(--transition);
+}
+.product-card:hover .product-emoji {
+  transform: scale(1.18) rotate(-8deg); /* hover дээр эргэнэ */
+}
+
+/* Бодит зурагтай бол: */
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;    /* зураг хайрцгийг дүүргэнэ */
+  display: block;
+  transition: transform var(--transition);
+}
+.product-card:hover .product-img {
+  transform: scale(1.06); /* зум эффект */
+}
+
+.product-info {
+  padding: 1rem 1.2rem 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.product-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  white-space: nowrap;
+  background: var(--alt-bg);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  background: var(--brown);
+  color: var(--cream);
+  padding: 0 0 2.5rem;
+  position: relative;
+}
+
+/* Footer-ийн дээрх долгион */
+.footer-wave {
+  width: 100%;
+  line-height: 0;
+  margin-bottom: -2px; /* цаана байгаа gap-г нуусан */
+}
+.footer-wave svg {
+  width: 100%;
+  height: 60px;
+  display: block;
+}
+
+.footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2rem 4vw 0;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.footer-contact p {
+  font-size: 0.92rem;
+  color: rgba(255,248,240,0.7);
+  margin: 0.25rem 0;
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: rgba(255,248,240,0.4);
+  margin-top: 1.8rem;
+}
+
+/* =============================================
+   SCROLL ANIMATION — дэлгэцэнд орсон үед
+   ============================================= */
+/* Анх нуусан байна */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+/* JS-ийн нэмсний дараа харагдана */
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================================
+   RESPONSIVE — Гар утас болон таблет
+   ============================================= */
+
+/* tablet */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;       /* дараалалд доош эргэнэ */
+    text-align: center;
+    padding: 90px 5vw 50px;
+    gap: 2.5rem;
+  }
+  .hero-content { max-width: 100%; }
+  .hero-accent::after { transform: scaleX(0.9); }
+  .hero-image-block { width: 100%; justify-content: center; }
+  .hero-img-wrap { width: clamp(200px, 60vw, 320px); }
+  .float-badge { right: 0; }
+}
+
+/* mobile */
+@media (max-width: 600px) {
+  .nav {
+    display: none;                /* нуугдана, toggle-ийн гарна */
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    background: rgba(255,248,240,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 150;
+  }
+  .nav.open { display: flex; } /* toggle товч дарахад гарна */
+  .nav-link { font-size: 1.3rem; padding: 0.7rem 2rem; }
+  .nav-toggle { display: flex; } /* mobile-д харагдана */
+  .product-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .product-section { padding: 55px 5vw; }
+  .hero { padding-top: 80px; }
+  .section-title { font-size: 1.8rem; }
+}
+
+/* Маш жижиг утас: 380px-ээс бага */
+@media (max-width: 380px) {
+  .product-grid { grid-template-columns: 1fr; }
+}

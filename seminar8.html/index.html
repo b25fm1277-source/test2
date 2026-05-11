@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хэрэглэгчийн бүртгэл</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      min-height: 100vh;
+    }
+    .container { width: 100%; max-width: 720px; }
+    h2 {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 500;
+      color: #0C447C;
+      margin-bottom: 24px;
+    }
+    .form-section {
+      background: #fff;
+      border: 1px solid #B5D4F4;
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      min-width: 160px;
+    }
+    input[type=text], input[type=number] {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 14px;
+      border: 1px solid #B5D4F4;
+      border-radius: 8px;
+      background: #f5f9ff;
+      color: #1a1a1a;
+      outline: none;
+    }
+    input:focus {
+      border-color: #378ADD;
+      box-shadow: 0 0 0 2px #dbeeff;
+    }
+    .btn-add {
+      margin-top: 4px;
+      padding: 10px 20px;
+      background: #185FA5;
+      color: #E6F1FB;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-add:hover { background: #0C447C; }
+    .table-wrap { flex: 2; min-width: 280px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      background: #E6F1FB;
+      color: #0C447C;
+      font-weight: 600;
+      padding: 10px;
+      border: 1px solid #B5D4F4;
+      text-align: center;
+    }
+    td {
+      padding: 9px 10px;
+      border: 1px solid #d0dff0;
+      text-align: center;
+      color: #1a1a1a;
+    }
+    tr:nth-child(even) td { background: #f5f9ff; }
+    .del-btn {
+      background: #E24B4A;
+      border: none;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .del-btn:hover { background: #A32D2D; }
+    .err { font-size: 12px; color: #A32D2D; margin-top: 4px; display: none; }
+    .empty-row td { color: #aaa; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Хэрэглэгчийн бүртгэл</h2>
+    <div class="form-section">
+      <!-- Форм -->
+      <div class="fields">
+        <input type="text" id="inp-ovog" placeholder="Овог ...">
+        <input type="text" id="inp-ner" placeholder="Нэр ...">
+        <input type="number" id="inp-nas" placeholder="Нас ..." min="1" max="120">
+        <div class="err" id="err-msg">Бүх талбарыг бөглөнө үү.</div>
+        <button class="btn-add" onclick="addUser()">Бүртгэх</button>
+      </div>
+      <!-- Хүснэгт -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Овог</th>
+              <th>Нэр</th>
+              <th>Нас</th>
+              <th>Үйлдэл</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr class="empty-row">
+              <td colspan="5">Бүртгэл байхгүй</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script>
+    var users = [{ ovog: 'Enkhbat', ner: 'Enkh-Uchral', nas: 18 }];
+    function render() {
+      var tbody = document.getElementById('table-body');
+      if (users.length === 0) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="5">Бүртгэл байхгүй</td></tr>';
+        return;
+      }
+      var html = '';
+      users.forEach(function(u, i) {
+        html += '<tr>';
+        html += '<td>' + (i + 1) + '</td>';
+        html += '<td>' + u.ovog + '</td>';
+        html += '<td>' + u.ner + '</td>';
+        html += '<td>' + u.nas + '</td>';
+        html += '<td><button class="del-btn" onclick="deleteUser(' + i + ')">X</button></td>';
+        html += '</tr>';
+      });
+      tbody.innerHTML = html;
+    }
+    function addUser() {
+      var ovog = document.getElementById('inp-ovog').value.trim().toUpperCase();
+      var ner  = document.getElementById('inp-ner').value.trim().toUpperCase();
+      var nas  = document.getElementById('inp-nas').value.trim();
+      var err  = document.getElementById('err-msg');
+      if (!ovog || !ner || !nas) {
+        err.style.display = 'block';
+        return;
+      }
+      err.style.display = 'none';
+      users.push({ ovog: ovog, ner: ner, nas: parseInt(nas) });
+      document.getElementById('inp-ovog').value = '';
+      document.getElementById('inp-ner').value  = '';
+      document.getElementById('inp-nas').value  = '';
+      render();
+    }
+    function deleteUser(i) {
+      users.splice(i, 1);
+      render();
+    }
+    document.getElementById('inp-nas').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') addUser();
+    });
+    render();
+  </script>
+</body>
+</html>

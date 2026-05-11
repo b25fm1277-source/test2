@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Analytics</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f3f4f6; color: #111; }
+
+  /* NAVBAR */
+  .navbar { display:flex; align-items:center; background:#fff; border-bottom:1px solid #e5e7eb; padding:0 24px; height:48px; gap:0; }
+  .navbar-brand { font-size:15px; font-weight:700; color:#1d4ed8; margin-right:24px; text-decoration:none; }
+  .nav-link { display:inline-flex; align-items:center; height:48px; padding:0 16px; font-size:13px; color:#6b7280; text-decoration:none; border-bottom:2px solid transparent; }
+  .nav-link:hover { color:#111; }
+  .nav-link.active { color:#1d4ed8; border-bottom-color:#1d4ed8; font-weight:500; }
+
+  .page-body { padding:20px 24px; }
+  .page-title { font-size:18px; font-weight:600; margin-bottom:4px; }
+  .breadcrumb { font-size:12px; color:#9ca3af; margin-bottom:16px; }
+  .breadcrumb span { color:#6b7280; }
+
+  /* STATS ROW */
+  .stats-row { display:grid; grid-template-columns:1fr auto; gap:16px; margin-bottom:16px; }
+  .main-stat-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px 20px; }
+  .main-stat-card .label { font-size:12px; color:#6b7280; margin-bottom:6px; }
+  .main-stat-card .value { font-size:28px; font-weight:700; color:#111; }
+  .main-stat-card .sub { font-size:12px; color:#9ca3af; margin-top:2px; }
+  .inline-stats { display:flex; gap:24px; align-items:center; margin-top:10px; }
+  .inline-stat .val { font-size:15px; font-weight:600; color:#1d4ed8; }
+  .inline-stat .lbl { font-size:11px; color:#9ca3af; }
+
+  .side-stats { display:flex; flex-direction:column; gap:10px; min-width:180px; }
+  .side-stat-card { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:10px; }
+  .stat-icon { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+  .stat-text .val { font-size:14px; font-weight:600; color:#111; }
+  .stat-text .lbl { font-size:10px; color:#9ca3af; }
+  .stat-badge { margin-left:auto; font-size:10px; font-weight:500; padding:2px 6px; border-radius:10px; }
+  .up { background:#dcfce7; color:#166534; }
+  .down { background:#fee2e2; color:#991b1b; }
+
+  /* CHART */
+  .chart-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px 20px; margin-bottom:16px; }
+  .chart-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .chart-title { font-size:13px; font-weight:600; color:#111; }
+  .sort-btn { font-size:11px; color:#6b7280; border:1px solid #e5e7eb; background:#fff; border-radius:6px; padding:3px 10px; cursor:pointer; }
+  .chart-area { position:relative; height:140px; width:100%; overflow:hidden; }
+  svg.line-chart { width:100%; height:100%; }
+
+  /* BOTTOM GRID */
+  .bottom-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:14px; }
+
+  /* MINI STATS */
+  .mini-stats-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; }
+  .mini-row { margin-bottom:14px; }
+  .mini-row:last-child { margin-bottom:0; }
+  .mini-label { font-size:11px; color:#9ca3af; margin-bottom:2px; }
+  .mini-val { font-size:16px; font-weight:700; color:#111; display:flex; align-items:center; gap:6px; }
+  .mini-badge { font-size:10px; font-weight:500; padding:1px 6px; border-radius:8px; }
+  .sparkline { height:28px; width:80px; }
+
+  /* BROWSER */
+  .browser-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; }
+  .card-title { font-size:13px; font-weight:600; margin-bottom:12px; }
+  .browser-row { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .browser-row:last-child { margin-bottom:0; }
+  .browser-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .browser-name { font-size:12px; color:#374151; min-width:50px; }
+  .bar-track { flex:1; height:5px; background:#f3f4f6; border-radius:3px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:3px; }
+  .bar-pct { font-size:11px; color:#6b7280; min-width:32px; text-align:right; }
+
+  /* DONUT */
+  .donut-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; align-items:center; }
+  .donut-legend { display:flex; gap:10px; margin-top:8px; font-size:10px; color:#6b7280; }
+  .donut-legend span { display:flex; align-items:center; gap:4px; }
+  .dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
+
+  /* TRAFFIC */
+  .traffic-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; }
+  .traffic-row { display:flex; align-items:center; gap:8px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid #f3f4f6; }
+  .traffic-row:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .traffic-num { font-size:11px; font-weight:700; color:#9ca3af; min-width:18px; }
+  .traffic-info .site { font-size:12px; font-weight:500; color:#1d4ed8; }
+  .traffic-info .val { font-size:11px; color:#6b7280; }
+  .traffic-badge { margin-left:auto; font-size:10px; }
+
+  /* USER ACTIVITY */
+  .activity-card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; }
+  .bar-group { display:flex; gap:4px; align-items:flex-end; height:80px; margin-top:10px; }
+  .bar-pair { display:flex; gap:2px; align-items:flex-end; flex:1; }
+  .bar-col { border-radius:3px 3px 0 0; width:8px; }
+  .prev { background:#bfdbfe; }
+  .curr { background:#1d4ed8; }
+  .bar-labels { display:flex; gap:4px; margin-top:4px; }
+  .bar-lbl { flex:1; text-align:center; font-size:9px; color:#9ca3af; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="#">Dashonic</a>
+  <a class="nav-link active" href="analytics.html">📊 Analytics</a>
+  <a class="nav-link" href="userlist.html">👤 User List</a>
+  <a class="nav-link" href="project.html">📁 Projects Grid</a>
+</nav>
+
+<div class="page-body">
+  <div class="page-title">Analytics</div>
+  <div class="breadcrumb">Dashboard › <span>Analytics</span></div>
+
+  <!-- TOP STATS -->
+  <div class="stats-row">
+    <div class="main-stat-card">
+      <div class="label">Daily Active Users</div>
+      <div style="display:flex;align-items:baseline;gap:8px;">
+        <div>
+          <div style="font-size:11px;color:#9ca3af;margin-bottom:2px;">Total Visitors</div>
+          <div class="value">18.2k</div>
+          <div class="sub">↑ 1.4%</div>
+        </div>
+        <div class="inline-stats">
+          <div class="inline-stat" style="margin-left:32px;">
+            <div class="val">3.85k</div>
+            <div class="lbl">Sessions</div>
+          </div>
+          <div class="inline-stat">
+            <div class="val">24.03%</div>
+            <div class="lbl">Bounce Rate</div>
+          </div>
+          <div class="inline-stat">
+            <div class="val">52k</div>
+            <div class="lbl">Users</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-stats">
+      <div class="side-stat-card">
+        <div class="stat-icon" style="background:#dbeafe;">👤</div>
+        <div class="stat-text">
+          <div class="val">2.2k</div>
+          <div class="lbl">Users</div>
+        </div>
+        <div class="stat-badge up">↑ 3.1%</div>
+      </div>
+      <div class="side-stat-card">
+        <div class="stat-icon" style="background:#ede9fe;">⚡</div>
+        <div class="stat-text">
+          <div class="val">3.85k</div>
+          <div class="lbl">Sessions</div>
+        </div>
+        <div class="stat-badge up">↑ 3.2%</div>
+      </div>
+      <div class="side-stat-card">
+        <div class="stat-icon" style="background:#dbeafe;">🕐</div>
+        <div class="stat-text">
+          <div class="val">1 min</div>
+          <div class="lbl">Session Duration</div>
+        </div>
+        <div class="stat-badge down">↓ 1.1%</div>
+      </div>
+      <div class="side-stat-card">
+        <div class="stat-icon" style="background:#fce7f3;">📉</div>
+        <div class="stat-text">
+          <div class="val">24.03%</div>
+          <div class="lbl">Bounce Rate</div>
+        </div>
+        <div class="stat-badge down">↓ 3.2%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINE CHART -->
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Visitor Trend</div>
+      <button class="sort-btn">Sort By: Yearly ▾</button>
+    </div>
+    <div class="chart-area">
+      <svg class="line-chart" viewBox="0 0 700 140" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,100 C30,95 50,40 80,35 C110,30 130,90 160,95 C190,100 210,50 240,45 C270,40 290,100 320,105 C350,110 370,55 400,50 C430,45 450,90 480,88 C510,86 530,40 560,35 C590,30 620,80 650,85 C670,87 690,70 700,65"
+              fill="url(#grad)" stroke="none"/>
+        <path d="M0,100 C30,95 50,40 80,35 C110,30 130,90 160,95 C190,100 210,50 240,45 C270,40 290,100 320,105 C350,110 370,55 400,50 C430,45 450,90 480,88 C510,86 530,40 560,35 C590,30 620,80 650,85 C670,87 690,70 700,65"
+              fill="none" stroke="#3b82f6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px;">
+      <span style="font-size:10px;color:#9ca3af">01 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">02 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">03 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">04 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">05 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">06 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">07 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">08 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">09 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">10 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">11 Jan</span>
+      <span style="font-size:10px;color:#9ca3af">12 Jan</span>
+    </div>
+  </div>
+
+  <!-- BOTTOM GRID -->
+  <div class="bottom-grid">
+
+    <!-- Mini stats -->
+    <div class="mini-stats-card">
+      <div class="mini-row" style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3f4f6;padding-bottom:12px;margin-bottom:12px;">
+        <div>
+          <div class="mini-label">New Visitors</div>
+          <div class="mini-val">1.2k <span class="mini-badge up">↑ 0.3%</span></div>
+        </div>
+        <svg class="sparkline" viewBox="0 0 80 28">
+          <polyline points="0,20 15,12 30,18 45,8 60,14 80,6" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="mini-row" style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3f4f6;padding-bottom:12px;margin-bottom:12px;">
+        <div>
+          <div class="mini-label">Users</div>
+          <div class="mini-val">2.2k</div>
+        </div>
+        <svg class="sparkline" viewBox="0 0 80 28">
+          <polyline points="0,22 15,14 30,20 45,10 60,16 80,8" fill="none" stroke="#6366f1" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="mini-row" style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div class="mini-label">Sessions</div>
+          <div class="mini-val">3.85k <span class="mini-badge up">↑ 1.2%</span></div>
+        </div>
+        <svg class="sparkline" viewBox="0 0 80 28">
+          <polyline points="0,18 15,10 30,16 45,6 60,12 80,4" fill="none" stroke="#10b981" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Browser -->
+    <div class="browser-card">
+      <div class="card-title">Visitors by Browser</div>
+      <div class="browser-row">
+        <div class="browser-dot" style="background:#3b82f6"></div>
+        <div class="browser-name">Chrome</div>
+        <div class="bar-track"><div class="bar-fill" style="width:82%;background:#3b82f6"></div></div>
+        <div class="bar-pct">82%</div>
+      </div>
+      <div class="browser-row">
+        <div class="browser-dot" style="background:#f59e0b"></div>
+        <div class="browser-name">Firefox</div>
+        <div class="bar-track"><div class="bar-fill" style="width:70%;background:#f59e0b"></div></div>
+        <div class="bar-pct">70%</div>
+      </div>
+      <div class="browser-row">
+        <div class="browser-dot" style="background:#10b981"></div>
+        <div class="browser-name">Safari</div>
+        <div class="bar-track"><div class="bar-fill" style="width:76%;background:#10b981"></div></div>
+        <div class="bar-pct">76%</div>
+      </div>
+    </div>
+
+    <!-- Donut -->
+    <div class="donut-card">
+      <div class="card-title" style="align-self:flex-start">Visitors Source</div>
+      <svg width="100" height="100" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#e5e7eb" stroke-width="3.8"/>
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#3b82f6" stroke-width="3.8"
+          stroke-dasharray="50 100" stroke-dashoffset="25" transform="rotate(-90 18 18)"/>
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#1d4ed8" stroke-width="3.8"
+          stroke-dasharray="25 100" stroke-dashoffset="-25" transform="rotate(-90 18 18)"/>
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#93c5fd" stroke-width="3.8"
+          stroke-dasharray="25 100" stroke-dashoffset="-50" transform="rotate(-90 18 18)"/>
+      </svg>
+      <div class="donut-legend">
+        <span><span class="dot" style="background:#3b82f6"></span>Social</span>
+        <span><span class="dot" style="background:#1d4ed8"></span>Direct</span>
+        <span><span class="dot" style="background:#93c5fd"></span>Others</span>
+      </div>
+    </div>
+
+    <!-- Traffic -->
+    <div class="traffic-card">
+      <div class="card-title">Traffic Source</div>
+      <div class="traffic-row">
+        <div class="traffic-num">#1</div>
+        <div class="traffic-info">
+          <div class="site">www.abc.com</div>
+          <div class="val">3.82k</div>
+        </div>
+        <div class="stat-badge up traffic-badge">↑ 3.2%</div>
+      </div>
+      <div class="traffic-row">
+        <div class="traffic-num">#2</div>
+        <div class="traffic-info">
+          <div class="site">www.xyz.com</div>
+          <div class="val">3.04k</div>
+        </div>
+        <div class="stat-badge up traffic-badge">↑ 3.1%</div>
+      </div>
+      <div class="traffic-row">
+        <div class="traffic-num">#3</div>
+        <div class="traffic-info">
+          <div class="site">www.abc123.com</div>
+          <div class="val">2.64k</div>
+        </div>
+        <div class="stat-badge down traffic-badge">↓ 6.8%</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

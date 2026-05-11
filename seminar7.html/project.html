@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projects Grid</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f3f4f6; color: #111; padding: 0; }
+  .navbar { display:flex; align-items:center; gap:0; background:#fff; border-bottom:1px solid #e5e7eb; padding:0 24px; height:48px; }
+  .navbar-brand { font-size:15px; font-weight:700; color:#1d4ed8; margin-right:24px; text-decoration:none; }
+  .nav-link { display:inline-flex; align-items:center; height:48px; padding:0 16px; font-size:13px; color:#6b7280; text-decoration:none; border-bottom:2px solid transparent; }
+  .nav-link:hover { color:#111; }
+  .nav-link.active { color:#1d4ed8; border-bottom-color:#1d4ed8; font-weight:500; }
+  .page-body { padding:24px; }
+  h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .breadcrumb { font-size: 12px; color: #9ca3af; margin-bottom: 16px; }
+  .breadcrumb span { color: #6b7280; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .section-title { font-size: 15px; font-weight: 600; }
+  .search-input { padding: 6px 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font-size: 12px; width: 180px; }
+  .search-input:focus { outline: none; border-color: #1d4ed8; }
+  .btn-primary { padding: 6px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; border: none; background: #1d4ed8; color: #fff; }
+  .tab-bar { display: flex; border-bottom: 1px solid #e5e7eb; margin-bottom: 16px; }
+  .tab { padding: 8px 18px; font-size: 13px; cursor: pointer; color: #6b7280; border-bottom: 2px solid transparent; }
+  .tab:hover { color: #111; }
+  .tab.active { color: #1d4ed8; border-bottom-color: #1d4ed8; font-weight: 500; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+  .card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .card-badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 10px; font-weight: 600; margin-bottom: 8px; }
+  .badge-design { background: #dbeafe; color: #1e40af; }
+  .badge-dev    { background: #dcfce7; color: #166534; }
+  .card-name { font-size: 13px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  .card-desc { font-size: 11px; color: #9ca3af; margin-bottom: 12px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-team { display: flex; align-items: center; gap: 6px; }
+  .card-team-label { font-size: 11px; color: #9ca3af; }
+  .avatars { display: flex; }
+  .avatar { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; border: 2px solid #fff; margin-left: -6px; }
+  .avatars .avatar:first-child { margin-left: 0; }
+  .bottom-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+  .page-info { font-size: 12px; color: #9ca3af; }
+  .page-btns { display: flex; gap: 4px; }
+  .page-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid #e5e7eb; background: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #374151; }
+  .page-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="navbar-brand" href="#">Dashonic</a>
+  <a class="nav-link" href="index.html">📊 Analytics</a>
+  <a class="nav-link" href="userlist.html">👤 User List</a>
+  <a class="nav-link active" href="project.html">📁 Projects Grid</a>
+</nav>
+
+<div class="page-body">
+<h2>Projects Grid</h2>
+<div class="breadcrumb">Projects › <span>Projects Grid</span></div>
+
+<div class="section-header">
+  <span class="section-title">All Projects</span>
+  <div style="display:flex;gap:8px;align-items:center">
+    <input class="search-input" type="text" placeholder="🔍  Search..." />
+    <button class="btn-primary">+ Add New</button>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab active">All</div>
+  <div class="tab">Active</div>
+  <div class="tab">Completed</div>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="card-badge badge-design">Design</div>
+    <div class="card-name">Dashboard UI</div>
+    <div class="card-desc">Duis arcu suscipit eget</div>
+    <div class="card-team">
+      <span class="card-team-label">Team :</span>
+      <div class="avatars">
+        <div class="avatar" style="background:#dbeafe;color:#1e40af">AB</div>
+        <div class="avatar" style="background:#dcfce7;color:#166534">CD</div>
+        <div class="avatar" style="background:#fef3c7;color:#92400e">EF</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-badge badge-design">Design</div>
+    <div class="card-name">Ecommerce App</div>
+    <div class="card-desc">Nemo enim ipsam sit</div>
+    <div class="card-team">
+      <span class="card-team-label">Team :</span>
+      <div class="avatars">
+        <div class="avatar" style="background:#ede9fe;color:#5b21b6">GH</div>
+        <div class="avatar" style="background:#fee2e2;color:#991b1b">IJ</div>
+        <div class="avatar" style="background:#dbeafe;color:#1e40af">E</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-badge badge-dev">Development</div>
+    <div class="card-name">Calendar App</div>
+    <div class="card-desc">Itaque earum rerum ut</div>
+    <div class="card-team">
+      <span class="card-team-label">Team :</span>
+      <div class="avatars">
+        <div class="avatar" style="background:#fce7f3;color:#9d174d">KL</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-badge badge-dev">Development</div>
+    <div class="card-name">Kanban Board</div>
+    <div class="card-desc">Maecenas nec odio et ante</div>
+    <div class="card-team">
+      <span class="card-team-label">Team :</span>
+      <div class="avatars">
+        <div class="avatar" style="background:#dbeafe;color:#1e40af">F</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-badge badge-dev">Development</div>
+    <div class="card-name">Authentication</div>
+    <div class="card-desc">At vero eos et accusamus</div>
+    <div class="card-team">
+      <span class="card-team-label">Team :</span>
+      <div class="avatars">
+        <div class="avatar" style="background:#fef3c7;color:#92400e">MN</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-badge badge-design">Design</div>
+    <div class="card-name">Redesign - Landing Page</div>
+    <div class="card-desc">Neque porro quisquam est</div>
+    <div class="card-team">
+      <span class="card-team-label">Team :</span>
+      <div class="avatars">
+        <div class="avatar" style="background:#dbeafe;color:#1e40af">B</div>
+        <div class="avatar" style="background:#dcfce7;color:#166534">F</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-badge badge-design">Design</div>
+    <div class="card-name">Brand Logo Design</div>
+    <div class="card-desc">Sed ut perspiciatis unde</div>
+    <div class="card-team">
+      <span class="card-team-label">Team :</span>
+      <div class="avatars">
+        <div class="avatar" style="background:#ede9fe;color:#5b21b6">OP</div>
+        <div class="avatar" style="background:#fee2e2;color:#991b1b">QR</div>
+        <div class="avatar" style="background:#fce7f3;color:#9d174d">ST</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-badge badge-dev">Development</div>
+    <div class="card-name">Chat App</div>
+    <div class="card-desc">Quis autem vel sum iure</div>
+    <div class="card-team">
+      <span class="card-team-label">Team :</span>
+      <div class="avatars">
+        <div class="avatar" style="background:#dbeafe;color:#1e40af">UV</div>
+        <div class="avatar" style="background:#dcfce7;color:#166534">WX</div>
+        <div class="avatar" style="background:#fef3c7;color:#92400e">YZ</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-bar">
+  <span class="page-info">Showing 1 to 8 of 24 entries</span>
+  <div class="page-btns">
+    <div class="page-btn">‹</div>
+    <div class="page-btn active">1</div>
+    <div class="page-btn">2</div>
+    <div class="page-btn">3</div>
+    <div class="page-btn">›</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

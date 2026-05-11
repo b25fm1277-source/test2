@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Layout</title>
+
+<style>
+    /* Хуудасны гаднах зайг тэглэх */
+    body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .header {
+        width: 100%;
+        min-height: 100px;
+        background-color: rgb(91, 159, 248);
+        display: flex;
+        justify-content: center;   
+        align-items: center;       
+        gap: 10px;
+        flex-wrap: wrap; /* Товчнууд багтахгүй бол доошоо орно */
+        padding: 10px;
+    }
+
+    /* Sidebar болон Content-ийг зэрэгцүүлэх */
+    .sidebar {
+        float: left;
+        width: 30%; /* Desktop дээр 30% */
+        height: 500px;
+        background-color: rgb(122, 174, 243);
+        padding: 15px;
+        box-sizing: border-box; /* Padding-аас болж өргөн нэмэгдэхээс сэргийлнэ */
+    }
+
+    .content {
+        float: left;
+        width: 70%; /* Desktop дээр 70% */
+        height: 500px;
+        background-color: aliceblue;
+        box-sizing: border-box;
+    }
+
+    .footer {
+        width: 100%;
+        min-height: 100px;
+        background-color: rgb(249, 158, 140);
+        clear: both; /* Float-ыг зогсоож доор нь оруулна */
+        padding: 15px;
+        box-sizing: border-box;
+    }
+
+    /* Зургийг sidebar-аас гаргахгүй байх */
+    .sidebar img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .nav-btn {
+        width: 120px;
+        height: 50px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    /* ЭНЭ ХЭСЭГ ДЭЛГЭЦИЙН ХЭМЖЭЭГ МЭДЭРНЭ (RESPONSIVE) */
+
+    @media screen and (max-width: 768px) {
+        .sidebar, .content {
+            width: 100%;  /* Хоёулаа бүтэн өргөнтэй болно */
+            float: none;  /* Зэрэгцэхийг зогсооно */
+            height: auto; /* Өндөр нь контентдоо тааруулж сунана */
+        }
+
+        .content {
+            height: 400px; /* Iframe-д зориулж тодорхой өндөр өгнө */
+        }
+
+        .header {
+            gap: 5px;
+        }
+
+        a {
+            width: 45%; /* Утас дээр товчнууд 2-оороо зэрэгцэнэ */
+        }
+    }
+
+     @media (min-width:767px) and (max-width: 1000px) {
+        .sidebar, .content {
+            width: 50%;  /* Хоёулаа бүтэн өргөнтэй болно */
+            height: auto; /* Өндөр нь контентдоо тааруулж сунана */
+        }
+
+        .content {
+            height: 400px; /* Iframe-д зориулж тодорхой өндөр өгнө */
+        }
+
+    }
+</style>
+</head>
+ 
+<head>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+    rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+    crossorigin="anonymous">
+</head>
+
+<body>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+    crossorigin="anonymous"></script>
+</body>
+
+<div class="header">
+    <a href="gazriinzurag.html" target="tsonh"><button class="nav-btn">Gazriin zurag</button></a>
+    <a href="husnegts1.html" target="tsonh"><button class="nav-btn">Husnegt</button></a>
+    <a href="zurags2.html" target="tsonh"><button class="nav-btn">Zurag</button></a>
+</div>
+
+<div class="sidebar">
+    <img src="https://i.pinimg.com/1200x/b6/c3/1e/b6c31e420e02c7778781f2cf309b3a9a.jpg" alt="Profile">
+    <h1>Huviin medeelel:</h1>
+    <p>Ner: Enkh-Uchral</p>
+    <p>Nas: 18</p>
+    <p>Tursun ognoo: 2007.10.20</p>
+</div>
+
+<div class="content">
+    <iframe src="" name="tsonh" frameborder="0" width="100%" height="100%"></iframe>
+</div>
+
+<div class="footer">
+    <h1>Geriin hayg:</h1>
+    <p>BZD 26-r horoo</p>
+</div>
+
+</body>
+</html>

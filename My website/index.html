@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Content Change</title>
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: black;
+      padding: 20px;
+    }
+
+    .container{
+      width: 90%;
+      margin: auto;
+      border-top: 2px solid gray;
+      padding-top: 20px;
+    }
+
+    /* ================= MENU ================= */
+
+    .menu{
+      background: #7cb7e6;
+      padding: 15px;
+
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .menu button{
+      padding: 8px 25px;
+      border: none;
+      background: lightgray;
+      cursor: pointer;
+      box-shadow: 2px 2px 4px gray;
+      font-size: 16px;
+    }
+
+    .menu button:hover{
+      background: white;
+    }
+
+    /* ================= MAIN ================= */
+
+    .main{
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* LEFT */
+
+    .left{
+      width: 28%;
+      background: #ddd;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid black;
+    }
+
+    .profile-box{
+      width: 130px;
+      height: 180px;
+      background: gray;
+      margin: auto;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      color: white;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .info-title{
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .line{
+      width: 80%;
+      height: 2px;
+      background: gray;
+      margin: 18px auto;
+    }
+
+    /* RIGHT */
+
+    .right{
+      width: 72%;
+
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* CONTENT AREA */
+
+    .content{
+      height: 310px;
+      background: #ddd;
+      border: 1px solid black;
+      padding: 20px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    /* FOOTER */
+
+    .footer{
+      background: #e69a92;
+      padding: 25px;
+      text-align: center;
+      font-size: 28px;
+      border: 1px solid black;
+    }
+
+    img{
+      width: 250px;
+      border-radius: 10px;
+    }
+
+    iframe{
+      width: 100%;
+      height: 250px;
+      border: none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- MENU -->
+
+    <div class="menu">
+
+      <button onclick="showHome()">Нүүр хуудас</button>
+
+      <button onclick="showImage()">Зурагнууд</button>
+
+      <button onclick="showVideo()">Бичлэгнүүд</button>
+
+      <button onclick="showMap()">Газрын зураг</button>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+      <!-- LEFT -->
+
+      <div class="left">
+
+        <div class="profile-box">
+          ПРОФАЙЛ<br>ЗУРАГ
+        </div>
+
+        <div class="info-title">
+          Хувийн мэдээлэл
+        </div>
+
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="right">
+
+        <!-- CONTENT -->
+
+        <div class="content" id="contentBox">
+          АГУУЛГА
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="footer">
+          Гэрийн хаяг
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    let content = document.getElementById("contentBox");
+
+    // Нүүр хуудас
+    function showHome(){
+      content.innerHTML = "АГУУЛГА";
+    }
+
+    // Зураг
+    function showImage(){
+      content.innerHTML = `
+        <img src="https://picsum.photos/300/200" alt="">
+      `;
+    }
+
+    // Видео
+    function showVideo(){
+      content.innerHTML = `
+        <video width="400" controls>
+          <source src="movie.mp4" type="video/mp4">
+        </video>
+      `;
+    }
+
+    // Газрын зураг
+    function showMap(){
+      content.innerHTML = `
+        <iframe
+          src="https://maps.google.com/maps?q=ulaanbaatar&t=&z=13&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      `;
+    }
+
+  </script>
+
+</body>
+</html>
